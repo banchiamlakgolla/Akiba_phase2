@@ -48,12 +48,16 @@ GROUP BY t.tag_id, t.name
 ORDER BY usage_count DESC;
 
 
--- 5. Count documents associated with each tag
+
+-- 5. Count distinct documents associated with each tag
 SELECT
     t.name AS tag_name,
-    COUNT(dt.document_id) AS total_documents
+    COUNT(DISTINCT d.document_id) AS total_documents
 FROM tags t
 LEFT JOIN document_tags dt
     ON t.tag_id = dt.tag_id
+LEFT JOIN documents d
+    ON dt.document_id = d.document_id
 GROUP BY t.tag_id, t.name
 ORDER BY total_documents DESC, t.name;
+
