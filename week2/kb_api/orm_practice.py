@@ -1,6 +1,13 @@
 from django.db.models import Q, F, Count, Avg, Sum
 from documents.models import Document, Category, Tag
 from django.contrib.auth import get_user_model
+from django.test import RequestFactory
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
+from documents.views import (
+    document_list_unoptimized,
+    document_list_optimized
+)
 
 User = get_user_model()
 
@@ -50,3 +57,20 @@ categories = Category.objects.annotate(
 
 for category in categories:
     print(category.name, "-", category.document_count)
+    
+
+factory = RequestFactory()
+
+request = factory.get('/documents/unoptimized/')
+
+with CaptureQueriesContext(connection) as queries:
+    response = document_list_unoptimized(request)
+
+print("\nUnoptimized query count:", len(queries))
+
+request = factory.get('/documents/optimized/')
+
+with CaptureQueriesContext(connection) as queries:
+    response = document_list_optimized(request)
+
+print("Optimized query count:", len(queries))    
