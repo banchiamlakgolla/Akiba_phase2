@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Knowledge Base Documents</title>
+</head>
+<body>
+    <h1>Knowledge Base Documents</h1>
+
+    {% for document in documents %}
+        <div>
+            <h2>{{ document.title }}</h2>
+            <p>Author: {{ document.author.username }}</p>
+            <p>Category: {{ document.category.name }}</p>
+
+            <p>Tags:
+                {% for tag in document.tags.all %}
+                    {{ tag.name }}
+                {% endfor %}
+            </p>
+        </div>
+    {% endfor %}
+</body>
+</html>
