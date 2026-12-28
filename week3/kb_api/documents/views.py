@@ -3,6 +3,7 @@ from .models import Document, Category, Tag
 from rest_framework import viewsets
 from .serializers import DocumentSerializer, CategorySerializer, TagSerializer
 from .filters import DocumentFilter
+from .pagination import DocumentPagination
 
 
 def document_list_unoptimized(request):
@@ -37,6 +38,7 @@ class DocumentViewSet(viewsets.ModelViewSet):
     search_fields = ['title', 'body', 'tags__name']
     ordering_fields = ['title', 'created_at', 'views']
     ordering = ['-created_at']
+    pagination_class = DocumentPagination
 
 
 class CategoryViewSet(viewsets.ModelViewSet):
