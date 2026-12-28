@@ -2,6 +2,7 @@ from django.shortcuts import render
 from .models import Document, Category, Tag
 from rest_framework import viewsets
 from .serializers import DocumentSerializer, CategorySerializer, TagSerializer
+from .filters import DocumentFilter
 
 
 def document_list_unoptimized(request):
@@ -31,6 +32,11 @@ def document_list_optimized(request):
 class DocumentViewSet(viewsets.ModelViewSet):
     queryset = Document.objects.all()
     serializer_class = DocumentSerializer
+
+    filterset_class = DocumentFilter
+    search_fields = ['title', 'body', 'tags__name']
+    ordering_fields = ['title', 'created_at', 'views']
+    ordering = ['-created_at']
 
 
 class CategoryViewSet(viewsets.ModelViewSet):
